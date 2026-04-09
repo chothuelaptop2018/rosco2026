@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-bright": "#f7f9fb",
+                    "outline": "#717c82",
+                    "primary-fixed": "#dbe1ff",
+                    "surface-container": "#e8eff3",
+                    "surface-variant": "#d9e4ea",
+                    "primary-container": "#dbe1ff",
+                    "inverse-surface": "#0b0f10",
+                    "on-primary": "#f8f7ff",
+                    "tertiary": "#006b62",
+                    "on-tertiary-fixed": "#004e47",
+                    "inverse-on-surface": "#9a9d9f",
+                    "tertiary-fixed": "#91feef",
+                    "on-surface": "#2a3439",
+                    "surface-dim": "#cfdce3",
+                    "surface-tint": "#0053db",
+                    "surface": "#f7f9fb",
+                    "on-secondary": "#f8f8ff",
+                    "surface-container-high": "#e1e9ee",
+                    "on-primary-container": "#0048bf",
+                    "on-error": "#fff7f6",
+                    "on-secondary-container": "#455367",
+                    "error-dim": "#4e0309",
+                    "tertiary-fixed-dim": "#83efe1",
+                    "secondary-dim": "#465468",
+                    "on-tertiary": "#e2fff9",
+                    "secondary-fixed": "#d5e3fc",
+                    "surface-container-lowest": "#ffffff",
+                    "tertiary-dim": "#005e56",
+                    "on-tertiary-fixed-variant": "#006d64",
+                    "secondary-container": "#d5e3fc",
+                    "error": "#9f403d",
+                    "primary": "#0053db",
+                    "outline-variant": "#a9b4b9",
+                    "on-surface-variant": "#566166",
+                    "on-error-container": "#752121",
+                    "primary-fixed-dim": "#c7d3ff",
+                    "surface-container-highest": "#d9e4ea",
+                    "on-secondary-fixed": "#324053",
+                    "on-secondary-fixed-variant": "#4e5c71",
+                    "tertiary-container": "#91feef",
+                    "error-container": "#fe8983",
+                    "on-primary-fixed": "#003798",
+                    "inverse-primary": "#618bff",
+                    "primary-dim": "#0048c1",
+                    "secondary": "#526074",
+                    "secondary-fixed-dim": "#c7d5ed",
+                    "background": "#f7f9fb",
+                    "surface-container-low": "#f0f4f7",
+                    "on-tertiary-container": "#006259",
+                    "on-primary-fixed-variant": "#0050d4",
+                    "on-background": "#2a3439"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["Manrope"],
+                    "body": ["Inter"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3, .font-headline { font-family: 'Manrope', sans-serif; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface">
+<!-- SideNavBar (Shared Component JSON Implementation) -->
+<aside class="h-screen w-64 fixed left-0 top-0 flex flex-col py-6 px-4 border-r-0 bg-slate-50 dark:bg-slate-900 font-manrope text-sm font-medium tracking-tight">
+<div class="mb-10 px-2 flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-primary flex items-center justify-center text-white">
+<span class="material-symbols-outlined text-sm" data-icon="rocket_launch" style="">rocket_launch</span>
+</div>
+<div>
+<h1 class="text-lg font-bold tracking-tight text-slate-900 dark:text-white leading-none" style="">Logistics OS</h1>
+<span class="text-[10px] text-slate-500 uppercase tracking-widest font-bold" style="">v2.4.0</span>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2.5 transition-colors hover:bg-slate-200/50 dark:hover:bg-slate-800/50 rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100" href="#" style="">
+<span class="material-symbols-outlined" data-icon="dashboard" style="">dashboard</span>
+                Dashboard
+            </a>
+<a class="flex items-center gap-3 px-3 py-2.5 transition-colors rounded-lg text-blue-700 dark:text-blue-400 font-semibold bg-slate-200/50 dark:bg-slate-800/50" href="#" style="">
+<span class="material-symbols-outlined" data-icon="factory" style="">factory</span>
+                Suppliers
+            </a>
+<a class="flex items-center gap-3 px-3 py-2.5 transition-colors hover:bg-slate-200/50 dark:hover:bg-slate-800/50 rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100" href="#" style="">
+<span class="material-symbols-outlined" data-icon="local_shipping" style="">local_shipping</span>
+                Shipments
+            </a>
+<a class="flex items-center gap-3 px-3 py-2.5 transition-colors hover:bg-slate-200/50 dark:hover:bg-slate-800/50 rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100" href="#" style="">
+<span class="material-symbols-outlined" data-icon="inventory_2" style="">inventory_2</span>
+                Inventory
+            </a>
+<a class="flex items-center gap-3 px-3 py-2.5 transition-colors hover:bg-slate-200/50 dark:hover:bg-slate-800/50 rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100" href="#" style="">
+<span class="material-symbols-outlined" data-icon="monitoring" style="">monitoring</span>
+                Analytics
+            </a>
+</nav>
+<div class="mt-auto border-t border-slate-200/50 dark:border-slate-800/50 pt-4 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2.5 transition-colors hover:bg-slate-200/50 dark:hover:bg-slate-800/50 rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100" href="#" style="">
+<span class="material-symbols-outlined" data-icon="settings" style="">settings</span>
+                Settings
+            </a>
+<a class="flex items-center gap-3 px-3 py-2.5 transition-colors hover:bg-slate-200/50 dark:hover:bg-slate-800/50 rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100" href="#" style="">
+<span class="material-symbols-outlined" data-icon="help" style="">help</span>
+                Support
+            </a>
+</div>
+</aside>
+<!-- TopNavBar (Shared Component JSON Implementation) -->
+<header class="fixed top-0 right-0 w-[calc(100%-16rem)] z-40 bg-white/80 dark:bg-slate-950/80 backdrop-blur-xl flex items-center justify-between px-8 h-16 ml-64 border-b border-slate-100/50 dark:border-slate-800/50 transition-all duration-200 ease-in-out">
+<div class="flex-1 max-w-xl">
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-blue-500" data-icon="search" style="">search</span>
+<input class="w-full bg-slate-100/50 border-none rounded-xl py-2 pl-10 pr-4 text-sm focus:ring-2 focus:ring-blue-500/20 transition-all placeholder:text-slate-400" placeholder="Search suppliers, orders, or records..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg text-slate-500 dark:text-slate-400 transition-all" style="">
+<span class="material-symbols-outlined" data-icon="notifications" style="">notifications</span>
+</button>
+<button class="p-2 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg text-slate-500 dark:text-slate-400 transition-all" style="">
+<span class="material-symbols-outlined" data-icon="chat_bubble" style="">chat_bubble</span>
+</button>
+<button class="p-2 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg text-slate-500 dark:text-slate-400 transition-all" style="">
+<span class="material-symbols-outlined" data-icon="apps" style="">apps</span>
+</button>
+<div class="h-8 w-[1px] bg-slate-200 mx-2"></div>
+<div class="flex items-center gap-3">
+<div class="text-right">
+<p class="text-xs font-semibold text-slate-900 leading-none" style="">Marcus Thorne</p>
+<p class="text-[10px] text-slate-500" style="">Fleet Director</p>
+</div>
+<img alt="User Profile" class="w-9 h-9 rounded-full object-cover ring-2 ring-slate-100" data-alt="portrait of a professional man in business attire, clean corporate headshot with neutral background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC0ow7uXr0FDi-irKrFNwfsKpSMZh6W0xjtvRpcibOQr9fyhoLItlxJEhk31eMq68-JSoOoXTcpF__uZJ4xvgOu8292GxLiF-xPklYhpP6JfW59_PAbmxG5qfan4bwVdQ7_lgpj1RzMueTeEl_mT--9YtsxIeJvvJ0KlFknQZXbp5lebLqm1HNQqebq01iNwMfqXB0AMJUHxg-JZitY-W46UxZ_9E7fRUBcecU1kwQUPCNKGr77qbdBaZw0zRQLtBGasMOLdPH4bL0" style=""/>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="ml-64 pt-16 min-h-screen bg-surface">
+<div class="px-8 py-10 max-w-[1400px] mx-auto">
+<!-- Page Header -->
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-6">
+<div>
+<h2 class="text-4xl font-bold font-headline tracking-tight text-on-surface mb-2" style="">Suppliers</h2>
+<p class="text-on-surface-variant font-body" style="">Centralized vendor database and performance monitoring.</p>
+</div>
+<button class="bg-gradient-to-br from-primary to-primary-dim text-white px-6 py-3 rounded-xl font-semibold flex items-center gap-2 shadow-lg shadow-primary/20 hover:shadow-primary/30 transition-all hover:-translate-y-0.5 active:translate-y-0" style="">
+<span class="material-symbols-outlined text-sm" data-icon="add" style="">add</span>
+                    Add Supplier
+                </button>
+</div>
+<!-- Dashboard Stats Row -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-6 mb-10">
+<div class="md:col-span-8 bg-surface-container-lowest rounded-xl p-8 flex items-center justify-between">
+<div>
+<p class="text-label-sm font-bold uppercase tracking-widest text-on-surface-variant mb-1" style="">Global Active Suppliers</p>
+<h3 class="text-5xl font-bold font-headline text-primary" style="">1,248</h3>
+<p class="text-sm text-tertiary font-medium mt-2 flex items-center gap-1" style="">
+<span class="material-symbols-outlined text-sm" data-icon="trending_up" style="">trending_up</span>
+                            +12% increase this quarter
+                        </p>
+</div>
+<div class="h-24 w-48 opacity-20">
+<div class="flex items-end gap-1 h-full">
+<div class="bg-primary w-full h-[40%] rounded-t-sm"></div>
+<div class="bg-primary w-full h-[60%] rounded-t-sm"></div>
+<div class="bg-primary w-full h-[55%] rounded-t-sm"></div>
+<div class="bg-primary w-full h-[80%] rounded-t-sm"></div>
+<div class="bg-primary w-full h-[70%] rounded-t-sm"></div>
+<div class="bg-primary w-full h-[95%] rounded-t-sm"></div>
+</div>
+</div>
+</div>
+<div class="md:col-span-4 bg-gradient-to-br from-slate-900 to-slate-800 text-white rounded-xl p-8">
+<p class="text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-1" style="">On-Time Performance</p>
+<h3 class="text-4xl font-bold font-headline mb-4" style="">98.4%</h3>
+<div class="w-full bg-slate-700 h-2 rounded-full overflow-hidden">
+<div class="bg-tertiary-fixed h-full w-[98%]"></div>
+</div>
+<p class="text-xs text-slate-400 mt-4 leading-relaxed" style="">System-wide average across all tier-1 logistics partners.</p>
+</div>
+</div>
+<!-- Filters Section -->
+<div class="bg-surface-container-low rounded-xl p-4 mb-6 flex flex-wrap items-center gap-4">
+<div class="flex items-center gap-2 bg-surface-container-lowest px-4 py-2 rounded-lg text-sm text-on-surface-variant border-transparent">
+<span class="material-symbols-outlined text-sm" data-icon="filter_list" style="">filter_list</span>
+<span class="font-semibold" style="">Filters</span>
+</div>
+<select class="bg-surface-container-lowest border-none rounded-lg text-sm focus:ring-primary/20 focus:ring-2 py-2 pr-10 pl-4 font-medium text-on-surface">
+<option>All Categories</option>
+<option>Raw Materials</option>
+<option>Logistics</option>
+<option>Packaging</option>
+<option>Technology</option>
+</select>
+<select class="bg-surface-container-lowest border-none rounded-lg text-sm focus:ring-primary/20 focus:ring-2 py-2 pr-10 pl-4 font-medium text-on-surface">
+<option>All Status</option>
+<option>Active</option>
+<option>Inactive</option>
+<option>On Hold</option>
+</select>
+<div class="ml-auto flex items-center gap-2">
+<button class="p-2 hover:bg-surface-container-high rounded-lg transition-colors" style="">
+<span class="material-symbols-outlined" data-icon="grid_view" style="">grid_view</span>
+</button>
+<button class="p-2 bg-surface-container-high rounded-lg transition-colors" style="">
+<span class="material-symbols-outlined" data-icon="list" style="">list</span>
+</button>
+</div>
+</div>
+<!-- Suppliers Data Table -->
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low border-b border-surface-container">
+<th class="px-6 py-4 text-label-sm font-bold uppercase tracking-wider text-on-surface-variant" style="">Supplier ID</th>
+<th class="px-6 py-4 text-label-sm font-bold uppercase tracking-wider text-on-surface-variant" style="">Name</th>
+<th class="px-6 py-4 text-label-sm font-bold uppercase tracking-wider text-on-surface-variant" style="">Shipments</th>
+<th class="px-6 py-4 text-label-sm font-bold uppercase tracking-wider text-on-surface-variant" style="">Value</th>
+<th class="px-6 py-4 text-label-sm font-bold uppercase tracking-wider text-on-surface-variant" style="">Source File</th>
+<th class="px-6 py-4 text-label-sm font-bold uppercase tracking-wider text-on-surface-variant text-right" style="">Status</th>
+</tr>
+</thead>
+<tbody id="suppliers-tbody" class="divide-y divide-surface-container-low">
+<tr id="loading-row">
+  <td colspan="6" class="px-6 py-10 text-center text-on-surface-variant text-sm">
+    <span class="material-symbols-outlined animate-spin inline-block mr-2" style="animation: spin 1s linear infinite;">refresh</span>
+    Đang tải dữ liệu từ Google Sheets...
+  </td>
+</tr>
+</tbody>
+</table>
+<!-- Table Footer Pagination -->
+<div class="px-6 py-4 bg-surface-container-low flex items-center justify-between">
+<p class="text-xs text-on-surface-variant font-medium">Showing <span id="showing-count" class="text-on-surface">0</span> of <span id="total-count" class="text-on-surface">0</span> suppliers</p>
+<div class="flex items-center gap-1" id="pagination-controls">
+</div>
+</div>
+</div>
+<!-- Contextual Insights Cards -->
+</div>
+</main>
+
+<style>
+  @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+</style>
+
+<script>
+  // ── CẤU HÌNH ──────────────────────────────────────────────────
+  const SHEET_ID = '1W2iauwl00ZcYJbnB58Y4e41eOGMw_Fai-4L4AqK6gmo';
+  const GID      = '1361272871';
+  const ROWS_PER_PAGE = 10;
+
+  // Dùng Google Visualization JSONP — bypass CORS khi mở file:// cục bộ
+  // Sheet phải được chia sẻ "Anyone with the link can view"
+  const JSONP_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json&gid=${GID}`;
+
+  // ── STATE ──────────────────────────────────────────────────────
+  let allRows      = [];
+  let filteredRows = [];
+  let currentPage  = 1;
+
+  // ── PARSE GViz RESPONSE → mảng object {header: value} ────────
+  function parseGviz(table) {
+    const headers = table.cols.map(c => (c.label || c.id || '').trim().toLowerCase());
+    return table.rows.map(r => {
+      const obj = {};
+      headers.forEach((h, i) => {
+        obj[h] = r.c[i] ? (r.c[i].f ?? r.c[i].v ?? '') + '' : '';
+      });
+      return obj;
+    }).filter(r => Object.values(r).some(v => v.trim()));
+  }
+
+  // ── TÌM GIÁ TRỊ THEO NHIỀU TÊN CỘT CÓ THỂ ───────────────────
+  function getField(row, ...keys) {
+    for (const k of keys) {
+      const found = Object.keys(row).find(r => r.includes(k.toLowerCase()));
+      if (found && row[found]) return row[found];
+    }
+    return '';
+  }
+
+  // ── STATUS BADGE ──────────────────────────────────────────────
+  function statusBadge(status) {
+    const s = (status || '').toLowerCase().trim();
+    if (s === 'active')       return `<span class="bg-tertiary-container text-on-tertiary-container px-3 py-1 rounded-lg text-[10px] font-bold uppercase tracking-wider inline-block">Active</span>`;
+    if (s === 'inactive')     return `<span class="bg-error-container text-on-error-container px-3 py-1 rounded-lg text-[10px] font-bold uppercase tracking-wider inline-block">Inactive</span>`;
+    if (s.includes('hold'))   return `<span class="bg-secondary-container text-on-secondary-container px-3 py-1 rounded-lg text-[10px] font-bold uppercase tracking-wider inline-block">On Hold</span>`;
+    return `<span class="bg-surface-container text-on-surface-variant px-3 py-1 rounded-lg text-[10px] font-bold uppercase tracking-wider inline-block">${status || '—'}</span>`;
+  }
+
+  // ── RENDER BẢNG ───────────────────────────────────────────────
+  function renderTable(rows) {
+    const tbody = document.getElementById('suppliers-tbody');
+    const start = (currentPage - 1) * ROWS_PER_PAGE;
+    const page  = rows.slice(start, start + ROWS_PER_PAGE);
+
+    if (page.length === 0) {
+      tbody.innerHTML = `<tr><td colspan="6" class="px-6 py-10 text-center text-on-surface-variant text-sm">Không có dữ liệu</td></tr>`;
+      return;
+    }
+
+    tbody.innerHTML = page.map(row => {
+      const id       = getField(row, 'supplier id', 'id', 'mã');
+      const name     = getField(row, 'name', 'tên', 'supplier name', 'company');
+      const ships    = getField(row, 'shipment', 'ship', 'đơn hàng', 'orders');
+      const value    = getField(row, 'value', 'giá trị', 'revenue', 'amount');
+      const file     = getField(row, 'file', 'contract', 'source', 'hợp đồng', 'document');
+      const status   = getField(row, 'status', 'trạng thái');
+      const initials = name ? name.split(' ').slice(0,2).map(w=>w[0]).join('').toUpperCase() : '??';
+
+      return `
+      <tr class="hover:bg-surface-container-low/30 transition-colors group">
+        <td class="px-6 py-5">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-lg bg-slate-100 flex items-center justify-center font-bold text-slate-400">${initials}</div>
+            <p class="text-xs font-medium text-on-surface-variant">${id || '—'}</p>
+          </div>
+        </td>
+        <td class="px-6 py-5"><p class="font-semibold text-on-surface">${name || '—'}</p></td>
+        <td class="px-6 py-5"><p class="text-sm font-medium text-on-surface">${ships || '—'}</p></td>
+        <td class="px-6 py-5"><p class="text-sm font-medium text-on-surface">${value || '—'}</p></td>
+        <td class="px-6 py-5">
+          ${file
+            ? `<div class="flex items-center gap-2 text-primary">
+                <span class="material-symbols-outlined text-lg">description</span>
+                <span class="text-xs font-semibold hover:underline cursor-pointer">${file}</span>
+               </div>`
+            : '<span class="text-xs text-on-surface-variant">—</span>'}
+        </td>
+        <td class="px-6 py-5 text-right">${statusBadge(status)}</td>
+      </tr>`;
+    }).join('');
+
+    document.getElementById('showing-count').textContent = page.length;
+    document.getElementById('total-count').textContent   = rows.length.toLocaleString();
+    renderPagination(rows.length);
+  }
+
+  // ── PHÂN TRANG ────────────────────────────────────────────────
+  function renderPagination(total) {
+    const totalPages = Math.ceil(total / ROWS_PER_PAGE);
+    const ctrl = document.getElementById('pagination-controls');
+    if (totalPages <= 1) { ctrl.innerHTML = ''; return; }
+
+    const pages = [];
+    if (currentPage > 1)
+      pages.push(`<button onclick="goPage(${currentPage-1})" class="p-1.5 hover:bg-surface-container-high rounded-md transition-colors"><span class="material-symbols-outlined text-base">chevron_left</span></button>`);
+
+    const range = [];
+    for (let i = 1; i <= totalPages; i++) {
+      if (i === 1 || i === totalPages || (i >= currentPage-1 && i <= currentPage+1)) range.push(i);
+    }
+    let last = 0;
+    range.forEach(p => {
+      if (last && p - last > 1) pages.push(`<span class="px-2 text-on-surface-variant">...</span>`);
+      const cls = p === currentPage ? 'bg-primary text-white' : 'hover:bg-surface-container-high';
+      pages.push(`<button onclick="goPage(${p})" class="w-8 h-8 flex items-center justify-center ${cls} rounded-md text-xs font-bold transition-colors">${p}</button>`);
+      last = p;
+    });
+
+    if (currentPage < totalPages)
+      pages.push(`<button onclick="goPage(${currentPage+1})" class="p-1.5 hover:bg-surface-container-high rounded-md transition-colors"><span class="material-symbols-outlined text-base">chevron_right</span></button>`);
+    ctrl.innerHTML = pages.join('');
+  }
+
+  function goPage(p) { currentPage = p; renderTable(filteredRows); }
+
+  // ── LỌC DỮ LIỆU ──────────────────────────────────────────────
+  function applyFilters() {
+    const search   = document.querySelector('input[type=text]').value.toLowerCase();
+    const category = document.querySelectorAll('select')[0].value;
+    const status   = document.querySelectorAll('select')[1].value;
+
+    filteredRows = allRows.filter(row => {
+      const name = getField(row, 'name', 'tên', 'supplier name').toLowerCase();
+      const id   = getField(row, 'supplier id', 'id').toLowerCase();
+      const stat = getField(row, 'status', 'trạng thái').toLowerCase();
+      const cat  = getField(row, 'category', 'danh mục').toLowerCase();
+
+      if (search && !name.includes(search) && !id.includes(search)) return false;
+      if (category !== 'All Categories' && category && cat && !cat.includes(category.toLowerCase())) return false;
+      if (status   !== 'All Status'      && status   && stat && !stat.includes(status.toLowerCase()))   return false;
+      return true;
+    });
+
+    currentPage = 1;
+    renderTable(filteredRows);
+  }
+
+  // ── JSONP CALLBACK — được Google gọi sau khi script tag load ──
+  window._gsCallback = function(rawText) {
+    try {
+      // Google trả về: /*O_o*/\ngoogle.visualization.Query.setResponse({...});
+      // Cần extract phần JSON bên trong
+      const json = JSON.parse(rawText.replace(/^[^{]*/, '').replace(/\);?\s*$/, ''));
+      if (json.status !== 'ok') throw new Error(json.errors?.[0]?.message || 'Sheet error');
+      allRows      = parseGviz(json.table);
+      filteredRows = [...allRows];
+      renderTable(filteredRows);
+
+      document.querySelector('input[type=text]').addEventListener('input', applyFilters);
+      document.querySelectorAll('select').forEach(s => s.addEventListener('change', applyFilters));
+    } catch(e) {
+      showError('Parse error: ' + e.message);
+    }
+  };
+
+  function showError(msg) {
+    document.getElementById('suppliers-tbody').innerHTML = `
+      <tr><td colspan="6" class="px-6 py-10 text-center">
+        <p class="font-semibold mb-1" style="color:#9f403d">⚠ Không thể tải dữ liệu</p>
+        <p class="text-xs text-on-surface-variant">${msg}</p>
+        <p class="text-xs text-on-surface-variant mt-2">Kiểm tra: Sheet → <strong>Share</strong> → <strong>Anyone with the link can view</strong></p>
+      </td></tr>`;
+  }
+
+  // ── LOAD — inject thẻ <script> để tránh CORS ─────────────────
+  function loadData() {
+    const script = document.createElement('script');
+    script.onerror = () => showError('Không tải được script từ Google. Kiểm tra quyền chia sẻ của Sheet.');
+    // tqx=out:json&callback=_gsCallback → Google gọi hàm _gsCallback(jsonString)
+    script.src = JSONP_URL + '&callback=_gsCallback&_t=' + Date.now();
+    document.head.appendChild(script);
+  }
+
+  loadData();
+</script>
+</body></html>
